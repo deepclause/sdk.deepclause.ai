@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="DeepClause CLI & SDK - The Logic Runtime for AI Agents. Compile specifications to deterministic logic programs.">
+    <title>DeepClause SDK - The Logic Runtime for AI Agents</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .nav-logo {
+            height: 40px;
+        }
+
+        .comparison-list li {
+            list-style: none;
+            margin-bottom: 10px;
+            font-family: var(--font-mono);
+        }
+
+        .step-list {
+            counter-reset: step;
+            margin: 40px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--color-border);
+            padding: 30px;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .step-card::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--color-bg);
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="#" class="logo">
+                <span style="font-family: var(--font-mono); font-weight: 700;">DeepClause SDK</span>
+            </a>
+            <nav class="nav">
+                <a href="https://www.deepclause.ai/">DeepClause</a>
+                <a href="https://agentvm.deepclause.ai/">AgentVM</a>
+                <a href="#why-logic">Why Logic?</a>
+                <a href="#features">Features</a>
+                <a href="#framework">DML Framework</a>
+                <a href="https://github.com/deepclause/deepclause-sdk" target="_blank">GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container heroSplit">
+            <div class="heroLeft reveal">
+                <div class="install-command">
+                    <p class="mono-label" style="color: var(--color-accent); margin-bottom: 0;">> npm install -g
+                        deepclause-sdk</p>
+                    <button class="copy-btn" title="Copy to clipboard" aria-label="Copy install command">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                    <span class="copy-feedback">Copied!</span>
+                </div>
+                <h1 class="headline">The Logic Runtime<br>for AI Agents</h1>
+                <p class="subheadline">
+                    Move beyond stochastic prompting. Compile your agent specifications into <strong>deterministic,
+                        sandboxed logic programs</strong> that run exactly as defined.
+                </p>
+                <div class="ctaGroup">
+                    <a href="https://github.com/deepclause/deepclause-sdk" class="buttonPrimary" target="_blank">Get
+                        Started</a>
+                    <a href="#framework" class="buttonSecondary">View Documentation</a>
+                </div>
+            </div>
+            <div class="heroRight">
+                <div class="terminalWindow">
+                    <div class="terminalHeader"><span>quick-start.sh</span></div>
+                    <div class="terminalBody">
+                        <span class="prompt">$</span> <span style="color: #569cd6">npm</span> install -g
+                        deepclause-sdk<br>
+                        <span class="prompt">$</span> <span style="color: #569cd6">deepclause</span> init<br>
+                        <span class="muted" style="color: #6a9955"># Write your spec in markdown...</span><br>
+                        <span class="prompt">$</span> <span style="color: #569cd6">cat</span> > specs/research.md <<
+                            <span style="color: #ce9178">'EOF'</span><br>
+                            <span class="prompt">></span> <span style="color: #ce9178"># Research Assistant</span><br>
+                            <span class="prompt">></span> <span style="color: #ce9178">Explain concepts using verified
+                                sources.</span><br>
+                            <span class="prompt">></span> <span style="color: #ce9178">EOF</span><br>
+                            <span class="prompt">$</span> <span style="color: #569cd6">deepclause</span> compile
+                            specs/research.md<br>
+                            <span class="success" style="color: #4ec9b0">✓ Compiled to specs/research.dml (Logic
+                                Program)</span><br>
+                            <span class="prompt">$</span> <span style="color: #569cd6">deepclause</span> run
+                            specs/research.dml <span style="color: #ce9178">"Neurosymbolic AI"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Logic Section -->
+    <section id="why-logic" class="section">
+        <div class="container">
+            <h2 class="sectionTitle reveal">Spec-Driven Development</h2>
+            <div class="reveal" style="margin-bottom: 40px;">
+                <p class="subheadline" style="max-width: 800px;">
+                    Most AI tools act as "wrappers" around prompts. When they fail, you tweak the prompt.
+                    DeepClause treats specifications as <strong>source code</strong>. We compile your intent into DML
+                    (DeepClause Meta Language), providing guarantees that pure LLMs cannot.
+                </p>
+            </div>
+
+            <div class="heroSplit" style="align-items: flex-start; margin-bottom: 60px;">
+                <div class="featureCard reveal">
+                    <h3 class="featureTitle" style="color: #d73a49;">Fragile Prompting</h3>
+                    <ul class="comparison-list">
+                        <li>✗ "Hoping" the model follows instructions</li>
+                        <li>✗ Linear execution (or messy loops)</li>
+                        <li>✗ Difficult to debug or inspect state</li>
+                        <li>✗ No isolation between sub-tasks</li>
+                    </ul>
+                </div>
+                <div class="featureCard reveal" style="transition-delay: 0.1s;">
+                    <h3 class="featureTitle" style="color: #28a745;">Compiled Logic</h3>
+                    <ul class="comparison-list">
+                        <li>✓ <strong>Guaranteed</strong> control flow via Prolog</li>
+                        <li>✓ <strong>Backtracking</strong> & auto-retries</li>
+                        <li>✓ Inspectable execution trace</li>
+                        <li>✓ <strong>Sandboxed</strong> tools & context isolation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features Section -->
+    <section id="features" class="section">
+        <div class="container">
+            <h2 class="sectionTitle reveal">Core Capabilities</h2>
+            <div class="featuresGrid">
+                <div class="featureCard reveal">
+                    <div style="font-size: 2rem; margin-bottom: 15px;">🔒</div>
+                    <h3 class="featureTitle">Sandboxed by Default</h3>
+                    <p class="featureDesc">Tools run in <a href="https://agentvm.deepclause.ai" target="_blank"
+                            style="text-decoration: underline;">AgentVM</a> - a lightweight WASM-based Linux
+                        environment. Zero native code execution risks.</p>
+                </div>
+                <div class="featureCard reveal">
+                    <div style="font-size: 2rem; margin-bottom: 15px;">🔄</div>
+                    <h3 class="featureTitle">Backtracking Logic</h3>
+                    <p class="featureDesc">Define multiple approaches. If one fails, the runtime intelligently
+                        backtracks and tries the next branch. No if/else spaghetti.</p>
+                </div>
+                <div class="featureCard reveal">
+                    <div style="font-size: 2rem; margin-bottom: 15px;">🧠</div>
+                    <h3 class="featureTitle">Neurosymbolic</h3>
+                    <p class="featureDesc">Combine the semantic power of LLMs with the rigorous correctness of symbolic
+                        logic. Use <code>@("...")</code> for neural predicates.</p>
+                </div>
+                <div class="featureCard reveal">
+                    <div style="font-size: 2rem; margin-bottom: 15px;">📦</div>
+                    <h3 class="featureTitle">Tool Scoping</h3>
+                    <p class="featureDesc">Strictly limit what tools are available to specific sub-tasks. Prevent an
+                        agent from reading files when it should only simple-search.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Framework Deep Dive -->
+    <section id="framework" class="section">
+        <div class="container">
+            <h2 class="sectionTitle reveal">Understanding DML</h2>
+            <p class="subheadline" style="margin-bottom: 40px;">
+                DeepClause Meta Language (DML) is a Prolog-based dialect designed for AI workflows. It allows precise
+                control over agent behavior.
+            </p>
+
+            <div class="reveal" style="margin-bottom: 60px;">
+                <h3 class="headline" style="font-size: 1.5rem; margin-bottom: 20px;">1. Automatic Retry with
+                    Backtracking</h3>
+                <div class="heroSplit">
+                    <div class="heroLeft" style="flex: 1;">
+                        <p>In DML, you define <em>what</em> should happen, not just a linear script. If the first method
+                            fails (e.g., <code>validate_answer</code> rejects the output), the runtime automatically
+                            resets state and tries the next defined clause.</p>
+                        <p style="margin-top: 1rem; opacity: 0.8;">Note how <code>validate_answer</code> acts as a
+                            gatekeeper. Pure LLMs often ignore such constraints; logic enforces them.</p>
+                    </div>
+                    <div class="heroRight" style="flex: 1.2;">
+                        <div class="terminalWindow">
+                            <div class="terminalHeader"><span>logic.dml</span></div>
+                            <div class="terminalBody" style="font-size: 0.85rem;">
+                                <span style="color: #6a9955;">% Attempt 1: Fast & Concise</span><br>
+                                agent_main(Q) :-<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;system(<span style="color: #ce9178;">"Answer
+                                    concisely."</span>),<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;task(<span style="color: #ce9178;">"Answer: {Q}"</span>),<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;validate_answer, <span style="color: #6a9955;">% Fails if answer
+                                    is poor</span><br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;answer(<span style="color: #ce9178;">"Done"</span>).<br>
+                                <br>
+                                <span style="color: #6a9955;">% Attempt 2: Thorough (Fallback)</span><br>
+                                agent_main(Q) :-<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;system(<span style="color: #ce9178;">"Be detailed."</span>),<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;task(<span style="color: #ce9178;">"Deep research:
+                                    {Q}"</span>),<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;answer(<span style="color: #ce9178;">"Done"</span>).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <h3 class="headline" style="font-size: 1.5rem; margin-bottom: 20px;">2. Isolated Contexts</h3>
+                <div class="heroSplit">
+                    <div class="heroLeft" style="flex: 1;">
+                        <p>Standard agents pollute their context window with every step. DML allows you to spawn
+                            isolated sub-tasks using <code>prompt/N</code> that don't share history.</p>
+                        <p style="margin-top: 1rem; opacity: 0.8;">Use this for unbiased critiques or parallel
+                            exploration where one thought path shouldn't influence another.</p>
+                    </div>
+                    <div class="heroRight" style="flex: 1.2;">
+                        <div class="terminalWindow">
+                            <div class="terminalHeader"><span>isolation.dml</span></div>
+                            <div class="terminalBody" style="font-size: 0.85rem;">
+                                agent_main(Topic) :-<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;system(<span style="color: #ce9178;">"You are a
+                                    researcher."</span>),<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;task(<span style="color: #ce9178;">"Research {Topic}"</span>,
+                                Findings),<br>
+                                <br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #6a9955;">% Fresh context - no bias from
+                                    main chat</span><br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;prompt(<span style="color: #ce9178;">"Critique this:
+                                    {Findings}"</span>, Critique),<br>
+                                <br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #6a9955;">% Back to main context to
+                                    resolve</span><br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;task(<span style="color: #ce9178;">"Fix issues:
+                                    {Critique}"</span>).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 DeepClause. Built for the neurosymbolic AI community.</p>
+            <div style="margin-top: 20px; opacity: 0.7; font-size: 0.9rem;">
+                <a href="https://github.com/deepclause/deepclause-sdk" target="_blank"
+                    style="margin: 0 10px;">GitHub</a> |
+                <a href="mailto:research@deepclause.ai" style="margin: 0 10px;">Contact Research Team</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
